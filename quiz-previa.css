@@ -1,0 +1,299 @@
+:root{
+  --noite:#11151d; --noite-2:#1a2130; --noite-3:#252e40;
+  --luz:#f4f1ea; --luz-2:#cdd3de; --luz-3:#8d97a8;
+  --linha:#2d3648;
+  --lua:#e2a04a;
+  --calmo:#57c193;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--noite); color:var(--luz);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:18px; line-height:1.6;
+  display:flex; flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* ── Progresso ── */
+.barra{height:3px; background:var(--noite-3); flex:none}
+.barra i{display:block; height:100%; width:0; background:var(--lua);
+  transition:width .35s ease}
+@media (prefers-reduced-motion:reduce){ .barra i{transition:none} }
+
+.palco{flex:1 1 auto; display:flex; align-items:center; justify-content:center;
+  padding:20px 16px 0}
+.palco:has(.barra-cta){align-items:stretch}
+.tela{width:100%; max-width:560px; display:flex; flex-direction:column;
+  padding-bottom:28px}
+.tela:has(.barra-cta){padding-bottom:0}
+
+.passo-n{font-size:14.5px; color:var(--luz-3); letter-spacing:.06em;
+  text-transform:uppercase; margin:0 0 10px}
+h1{font-family:Fraunces,Georgia,serif; font-weight:700;
+  font-size:clamp(18px,5.6vw,34px); line-height:1.3; letter-spacing:-.022em;
+  margin:0 0 8px; text-wrap:balance}
+/* Realce do trecho marcado: abraça a frase, não vai de ponta a ponta.
+   `box-decoration-break:clone` é o que dá borda e respiro em CADA linha se o
+   trecho quebrar; sem ele a caixa fica aberta no meio da quebra. */
+h1 mark{
+  padding:.1em .3em; border-radius:7px; box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+h2.pergunta{font-family:Fraunces,Georgia,serif; font-weight:600;
+  font-size:clamp(23px,5.2vw,31px); line-height:1.22; letter-spacing:-.015em;
+  margin:0 0 22px; text-wrap:balance}
+p.apoio{color:var(--luz-2); margin:0 0 22px; font-size:17.5px}
+
+/* ── Opções ── */
+.opcoes{display:flex; flex-direction:column; gap:9px}
+button.opcao{
+  width:100%; text-align:left; font:inherit; font-size:18px;
+  color:var(--luz); background:var(--noite-2);
+  border:1px solid var(--linha); border-radius:11px;
+  padding:15px 17px; cursor:pointer; display:flex; align-items:center; gap:13px;
+  transition:border-color .16s, background .16s, transform .08s;
+}
+button.opcao:hover{border-color:var(--luz-3); background:var(--noite-3)}
+button.opcao:active{transform:scale(.99)}
+button.opcao:focus-visible{outline:2px solid var(--lua); outline-offset:2px}
+button.opcao .marca{
+  flex:none; width:22px; height:22px; border-radius:50%;
+  border:2px solid var(--linha); display:grid; place-items:center;
+}
+button.opcao.escolhida{border-color:var(--lua); background:var(--noite-3)}
+button.opcao.escolhida .marca{border-color:var(--lua); background:var(--lua)}
+button.opcao.escolhida .marca::after{content:""; width:8px; height:8px;
+  border-radius:50%; background:var(--noite)}
+
+/* Escolha por retrato: dois cartões lado a lado, a marca no canto. Vale a
+   coluna dupla só porque são exatamente duas opções e as duas cabem em 360px. */
+.opcoes.retratos{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.abertura-sexo-tit{margin:18px 0 10px; font-weight:600; color:var(--luz)}
+.opcoes.retratos button.opcao{
+  position:relative; flex-direction:column; justify-content:center;
+  text-align:center; gap:11px; padding:20px 12px 17px; font-weight:600;
+}
+.opcoes.retratos button.opcao img{
+  width:88px; height:88px; border-radius:50%; display:block;
+  object-fit:cover;
+}
+.opcoes.retratos button.opcao .marca{position:absolute; top:11px; right:11px;
+  width:20px; height:20px}
+
+/* ── Campos ── */
+label.campo{display:block; margin-bottom:16px}
+label.campo span{display:block; font-size:15px; color:var(--luz-3);
+  margin-bottom:6px; letter-spacing:.03em}
+input{
+  width:100%; font:inherit; font-size:19px; color:var(--luz);
+  background:var(--noite-2); border:1px solid var(--linha);
+  border-radius:11px; padding:14px 16px;
+}
+input:focus{outline:none; border-color:var(--lua)}
+button.principal{
+  width:100%; font:inherit; font-size:18.5px; font-weight:600;
+  color:var(--noite); background:var(--lua); border:0; border-radius:11px;
+  padding:16px; cursor:pointer; margin-top:6px;
+}
+button.principal:disabled{opacity:.45; cursor:not-allowed}
+button.voltar{
+  background:none; border:0; color:var(--luz-3); font:inherit; font-size:16px;
+  cursor:pointer; padding:10px 0; margin-top:16px;
+}
+button.voltar:hover{color:var(--luz)}
+
+/* ── Resultado ── */
+.nota{font-family:Fraunces,Georgia,serif; font-size:clamp(56px,16vw,86px);
+  font-weight:700; line-height:1; color:var(--lua); letter-spacing:-.03em}
+.nota small{font-size:22px; color:var(--luz-3); font-weight:600}
+.faixa{display:inline-block; margin:14px 0 18px; padding:5px 13px;
+  border:1px solid var(--lua); color:var(--lua); border-radius:20px;
+  font-size:15.5px; letter-spacing:.03em}
+.aviso{font-size:13.5px; color:var(--luz-3); border-left:2px solid var(--linha);
+  padding-left:13px; margin-top:26px}
+p.chamada{
+  color:var(--luz); font-size:16.5px; line-height:1.5; margin:22px 0 0;
+}
+a.cta-res{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  background:var(--lua); color:var(--noite); font-weight:700; font-size:18.5px;
+  text-decoration:none; border-radius:11px; padding:17px; margin-top:24px;
+}
+
+/* mockups do livro no resultado, antes do botao (Alden 19/11): carrossel no dedo */
+.res-car{margin:22px -6px 0}
+.res-pista{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none}
+.res-pista::-webkit-scrollbar{display:none}
+.res-pista figure{flex:0 0 100%; margin:0; scroll-snap-align:center}
+.res-pista img{width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; display:block}
+.res-passos{display:flex; align-items:center; justify-content:center; gap:16px; margin-top:8px;
+  font-size:15px; color:var(--luz-3)}
+.res-passos button{width:36px; height:36px; border-radius:50%; border:1px solid var(--lua);
+  background:transparent; color:var(--lua); font-size:20px; line-height:1; cursor:pointer}
+
+.selo-previa{
+  font-size:11.5px; letter-spacing:.06em; color:var(--noite);
+  background:var(--lua); border-radius:5px; padding:5px 9px;
+  margin:0 0 16px; display:inline-block; font-weight:700;
+}
+
+/* ── Movimento do resultado ──
+   Cada peça existe para mostrar que a conta aconteceu. Nada em laço: botão
+   que pulsa sem parar lê como pressão e derruba a confiança na página. */
+.surge{opacity:0; transform:translateY(9px);
+  animation:surgir .42s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes surgir{to{opacity:1; transform:none}}
+
+.escala{position:relative; margin:20px 0 18px; padding-top:7px}
+.escala .trilho{display:flex; gap:3px; height:10px}
+.escala .trilho i{
+  height:100%; opacity:.28; transition:opacity .35s ease;
+  border-radius:3px;
+}
+.escala .trilho i:first-child{border-radius:6px 3px 3px 6px}
+.escala .trilho i:last-child{border-radius:3px 6px 6px 3px}
+.escala.chegou .trilho i.sua{opacity:1}
+/* O marcador parte de onde a pessoa começou o teste, zero, e caminha até a
+   nota dela. É esse trajeto que diz "as suas respostas foram somadas". */
+.escala .marca{
+  position:absolute; top:0; left:2%; width:24px; height:24px; margin-left:-12px;
+  border-radius:50%; border:3px solid var(--noite); background:var(--luz-3);
+  transition:left .75s cubic-bezier(.3,.85,.35,1), background .35s ease;
+}
+.escala .limites{display:flex; justify-content:space-between;
+  font-size:13.5px; color:var(--luz-3); margin-top:9px; letter-spacing:.04em}
+.pior{font-size:15.5px; color:var(--luz-2); margin:0 0 14px;
+  border-left:2px solid var(--lua); padding-left:13px}
+.pior b{color:var(--luz); font-weight:600}
+.faixa{transition:background .35s ease, color .35s ease}
+.faixa.acesa{background:var(--lua); color:var(--noite); font-weight:600}
+
+/* Quem marca "reduzir movimento" no telefone faz isso porque DESLOCAMENTO lhe
+   dá enjoo ou enxaqueca: deslizar, dar zoom, parallax. Trocar de cor e mudar
+   de opacidade não fazem mal a ninguém.
+   Então aqui some só o que anda: o bloco entra sem subir e o marcador aparece
+   já no lugar, sem percorrer a barra. A nota continua contando, que é a única
+   coisa nesta tela cujo trabalho é dizer "as suas respostas foram somadas". */
+@media (prefers-reduced-motion: reduce){
+  .surge{animation-name:surgir-parado}
+  .escala .marca{transition:background .35s ease}
+}
+@keyframes surgir-parado{from{opacity:0} to{opacity:1; transform:none}}
+.erro{color:#e38891; font-size:16.5px; margin-top:12px}
+.fone-linha{display:flex; align-items:stretch; gap:8px}
+.fone-linha select{
+  flex:none; font:inherit; font-size:18px; color:var(--luz);
+  background:var(--noite-3); border:1px solid var(--linha);
+  border-radius:11px; padding:14px 10px; cursor:pointer;
+}
+.fone-linha select:focus{outline:none; border-color:var(--lua)}
+.fone-linha input{flex:1 1 auto; min-width:0}
+.dica{font-size:15px; color:var(--luz-3); margin:-8px 0 14px}
+
+/* ── Tela de entrada ── */
+.entrada{padding-bottom:8px}
+.selos{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:10px; margin:0 0 20px; padding:11px 14px;
+  background:var(--noite-2); border:1px solid var(--linha); border-radius:12px;
+}
+.selo{display:flex; align-items:center; gap:7px; font-size:15px; color:var(--luz-2)}
+.selo-ic{display:flex; flex:none}
+.selo-ic svg{width:15px; height:15px; display:block}
+.selo-div{width:1px; align-self:stretch; background:var(--linha); flex:none}
+.capa{
+  position:relative; width:100%; overflow:hidden; margin:0 0 22px;
+  background:var(--noite-2); border:1px solid var(--linha);
+}
+.capa img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.capa-solta{margin:0 0 18px; text-align:center}
+.capa-solta img{display:inline-block; max-width:100%; height:auto; vertical-align:top}
+/* Botão da abertura que pulsa (botao.pulsar no banco): o botão cresce 2% e um
+   halo sai dele e some, num ciclo lento. Sem movimento brusco. */
+button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-in-out infinite}
+@keyframes pulsar{
+  0%  {transform:scale(1);     box-shadow:0 0 0 0 var(--pulso)}
+  50% {transform:scale(1.02);  box-shadow:0 0 0 10px rgba(0,0,0,0)}
+  100%{transform:scale(1);     box-shadow:0 0 0 0 rgba(0,0,0,0)}
+}
+@media (prefers-reduced-motion: reduce){
+  button.principal.pulsa{animation-name:pulsar-parado}
+}
+@keyframes pulsar-parado{
+  0%  {box-shadow:0 0 0 0 var(--pulso)}
+  50% {box-shadow:0 0 0 10px rgba(0,0,0,0)}
+  100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}
+}
+.tela:has(.entrada.com-topo){align-self:stretch}
+.entrada.com-topo{flex:1 1 auto; display:flex; flex-direction:column}
+.entrada.com-topo .meio{margin:auto 0}
+.topo-marca{display:flex; align-items:center; justify-content:center; gap:9px; margin:4px 0 18px;
+  font-size:17px; color:var(--luz-2); letter-spacing:.01em}
+.topo-ic{display:flex; color:var(--lua)}
+.topo-ic svg{width:20px; height:20px; display:block}
+.entrada.com-topo h1{margin:0 0 24px; font-size:clamp(26px,7.4vw,38px); line-height:1.22}
+.entrada.com-topo .checklist{max-width:360px; margin:0 auto 8px}
+.entrada.com-topo .checklist li{border-bottom:0; padding:8px 0; font-size:18px; color:var(--luz)}
+h1.h-empilhada{text-align:center; line-height:1.12; text-wrap:nowrap; min-width:0; max-width:100%}
+.entrada.com-topo, .entrada.com-topo .meio{min-width:0; max-width:100%}
+h1.h-empilhada .hl{display:block; width:max-content; margin:0 auto; white-space:nowrap}
+h1.h-empilhada .hl-faixa{padding:.04em .28em .08em; margin:.12em auto; border-radius:6px}
+.checklist{list-style:none; margin:0 0 22px; padding:0}
+.checklist li{
+  display:flex; align-items:flex-start; gap:11px; padding:11px 0;
+  border-bottom:1px solid var(--linha); font-size:15.5px; line-height:1.42;
+}
+.checklist li:last-child{border-bottom:0}
+.checklist.ponto li::before{width:9px; height:9px; margin:9px 6px 0 6px; -webkit-mask:none; mask:none}
+.checklist li::before{
+  content:""; flex:none; width:21px; height:21px; margin-top:1px; border-radius:50%;
+  background:var(--lua);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat,
+          linear-gradient(#000,#000);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+}
+
+/* O botão encosta no rodapé e o degradê faz o conteúdo sumir por baixo dele,
+   em vez de ser cortado por uma barra sólida. */
+.barra-cta{
+  position:sticky; bottom:0; margin-top:auto;
+  padding:14px 0 calc(10px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg, rgba(17,21,29,0) 0%, var(--noite) 32%);
+  z-index:10;
+}
+.barra-cta .principal{margin-top:0}
+.barra-cta .cta-res{margin-top:0}
+/* Resultado (Alden 05/12): o botão fica PRESO na base da tela, sempre visível,
+   e o conteúdo ganha folga embaixo para não ficar escondido atrás dele. */
+.barra-cta.fixa{position:fixed; left:0; right:0; bottom:0; margin:0 auto;
+  max-width:560px; padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.tela:has(.barra-cta.fixa){padding-bottom:104px}
+/* Pergunta com foto 16:9 em cima (Alden 05/12) e barra de navegação presa. */
+.perg-img{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px;
+  overflow:hidden; margin:0 0 14px; background:var(--noite-2)}
+.perg-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.barra-nav{display:flex; gap:10px}
+.barra-nav .nav-ant{flex:0 0 auto; font:inherit; font-size:18px; color:var(--luz-2);
+  background:var(--noite-2); border:1px solid var(--linha); border-radius:11px;
+  padding:16px 18px; cursor:pointer}
+.barra-nav .principal{flex:1 1 auto; margin:0}
+/* Resultado compacto: nota, faixa, frase e mockups cabem na primeira tela. */
+.tela:has(.barra-cta.fixa) .nota{font-size:clamp(48px,13vw,72px)}
+.tela:has(.barra-cta.fixa) .escala{margin:12px 0 10px}
+.tela:has(.barra-cta.fixa) .faixa{margin:8px 0 12px}
+.tela:has(.barra-cta.fixa) h1{margin:0}
+.tela:has(.barra-cta.fixa) .res-car{margin-top:10px}
+.tela:has(.barra-cta.fixa) .res-passos{margin-top:4px}
+.tela:has(.barra-cta.fixa) .res-pista img{max-height:calc(100svh - 470px)}
+a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){ a.cta-res.pulsa{animation-name:pulsar-parado} }
+.oculto{display:none !important}
+
+/* ── Só da prévia do construtor (o quiz no ar não tem estas peças) ── */
+.previa-vazia{color:var(--luz-3); text-align:center; font-size:16px}
+/* "Várias escolhas": a marca é quadrada e aceita mais de uma acesa. */
+button.opcao.multi .marca{border-radius:6px}
+button.opcao.multi.escolhida .marca::after{border-radius:2px}
